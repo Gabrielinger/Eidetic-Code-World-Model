@@ -6,75 +6,183 @@
   <meta name="theme-color" content="#231911">
   <meta name="description" content="Paintress couples executable geometry with persistent 3D Gaussian appearance memory. Explore matched returns in the Expedition-33 benchmark.">
   <title>Eidetic Code World Model — Paintress</title>
-  <link rel="preload" as="image" href="assets/lumiere-memory.webp">
+  <link rel="canonical" href="https://gabrielinger.github.io/Eidetic-Code-World-Model/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Eidetic Code World Model">
+  <meta property="og:description" content="Paintress couples executable geometry with persistent 3D Gaussian appearance memory, so generated worlds look the same when the camera returns.">
+  <meta property="og:url" content="https://gabrielinger.github.io/Eidetic-Code-World-Model/">
+  <meta property="og:image" content="https://gabrielinger.github.io/Eidetic-Code-World-Model/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="617">
+  <meta property="og:image:alt" content="Paintress overview: benchmark worlds, growing 3D Gaussian memory, explore-and-return routes, revisit comparisons and evaluation.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="assets/hero-poster.jpg" fetchpriority="high">
   <link rel="preload" as="font" type="font/ttf" crossorigin href="assets/fonts/bodoni-moda.ttf">
   <link rel="stylesheet" href="styles.css">
   <script src="revisit.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#benchmark">Skip to research</a>
+<a class="skip" href="#abstract">Skip to content</a>
 <main>
   <section class="hero" id="top" aria-labelledby="page-title">
-    <img class="hero-art" src="assets/lumiere-memory.webp" alt="" width="1585" height="992" fetchpriority="high">
+    <div class="hero-stage" data-phase="explore">
+      <video class="hero-film" muted playsinline preload="none" poster="assets/hero-poster.jpg" data-src="assets/hero-route.mp4" data-src-phone="assets/hero-route-phone.mp4" width="768" height="400" aria-label="Paintress output on the Lumière route. The camera passes the memorial, keeps it out of view for 15 seconds, then returns to the same pose."></video>
+      <img class="hero-ghost" src="assets/hero-first.jpg" alt="" width="768" height="400" decoding="async">
+      <span class="hero-scan" aria-hidden="true"><span class="scan-tag scan-tag-first">First visit</span><span class="scan-tag scan-tag-return">Return</span></span>
+      <span class="hero-flash" aria-hidden="true"></span>
+      <div class="hero-hud">
+        <div class="hud-row">
+          <figure class="route-map hud-map" aria-hidden="true" hidden><svg viewBox="-31 -23.5 67 47" preserveAspectRatio="xMidYMid meet"></svg><figcaption>Route · top view</figcaption></figure>
+          <figure class="hud-memory" aria-hidden="true"><img src="assets/hero-first.jpg" alt="" width="768" height="400" decoding="async"><figcaption>In memory · first visit</figcaption></figure>
+        </div>
+        <div class="hud-panel">
+          <div class="hud-head"><span class="hud-scene">Lumière · Paintress</span><span class="hud-speed">1×</span><button type="button" class="hud-toggle" aria-label="Pause background video" hidden><span aria-hidden="true"></span></button></div>
+          <p class="hud-clock" aria-hidden="true">t = <span class="hud-time">00.0</span> s</p>
+          <p class="hud-phase" aria-hidden="true"><span class="hud-dot"></span><span class="hud-phase-text">Exploring</span></p>
+          <div class="hud-track" aria-hidden="true"><span class="mark-first"></span><span class="mark-away"></span><span class="mark-return"></span><span class="hud-playhead"></span></div>
+        </div>
+      </div>
+    </div>
     <header class="masthead">
       <a class="wordmark" href="#top">Paintress</a>
       <nav aria-label="Sections"><a href="#method">Method</a><a href="#expedition-33">Expedition-33</a><a href="#results">Results</a></nav>
     </header>
-    <div class="hero-copy">
-      <h1 id="page-title">Eidetic Code<br>World Model</h1>
-      <p>A persistent visual memory for generated worlds.</p>
-      <a class="watch" href="assets/paintress_explainer_en.mp4" data-video="0" data-title="Paintress explainer" data-scene="Paintress and Expedition-33 · 4:31"><span class="play-icon" aria-hidden="true"></span>Watch the explainer (4:31)</a>
-      <a class="inspect-link" href="#benchmark">Compare the frames <span aria-hidden="true">↓</span></a>
+    <div class="hero-body">
+      <div class="hero-copy">
+        <h1 id="page-title">Eidetic Code<br>World Model</h1>
+        <p class="hero-tagline">A persistent visual memory for generated worlds.</p>
+        <ul class="hero-authors" aria-label="Authors">
+          <li>Wenqing Tian<sup>1,2</sup></li>
+          <li>Zijian Zhang<sup>2</sup></li>
+          <li>Qiang Liu<sup>1,2</sup></li>
+          <li>Liang Wang<sup>1,2</sup></li>
+        </ul>
+        <ul class="hero-affiliations" aria-label="Affiliations">
+          <li><sup>1</sup>School of Artificial Intelligence, University of Chinese Academy of Sciences</li>
+          <li><sup>2</sup>Institute of Automation, Chinese Academy of Sciences</li>
+        </ul>
+        <div class="hero-links">
+          <div class="hero-actions">
+            <a class="pill pill-primary" href="https://arxiv.org/abs/2611.28878">Read the paper</a>
+            <a class="pill watch" href="assets/paintress-teaser.mp4" data-video="0" data-title="Paintress teaser" data-scene="Lumière, 49 seconds, with music"><span class="play-icon" aria-hidden="true"></span>Watch the teaser <span class="pill-time">0:49</span></a>
+          </div>
+          <p class="hero-more">
+            <a href="#citation">BibTeX</a>
+            <a href="assets/paintress_explainer_en.mp4" data-video="0" data-title="Paintress explainer" data-scene="Paintress and Expedition-33, 4:31">Narrated explainer, 4:31</a>
+            <span class="hero-soon">Code and the benchmark are coming soon.</span>
+          </p>
+        </div>
+      </div>
     </div>
-    <div class="route">
-      <a href="assets/lumiere-revisit.mp4#t=7.166667" data-video="7.166667">First visit</a>
-      <span class="route-clock">
-        <input class="track" type="range" min="0" max="29.91" step="0.04" value="7.16" aria-label="Choose a time in the Lumière video" aria-describedby="seek-help">
-        <span class="clock-readout" aria-hidden="true">0:07.2</span>
-      </span>
-      <span id="seek-help" class="sr-only">Use arrow keys to choose a time, then press Enter to view that frame.</span>
-      <a href="assets/lumiere-revisit.mp4#t=29.416667" data-video="29.416667">Matched return</a>
-      <span class="scene">Lumière</span>
+    <small class="art-credit">Background: Paintress output, Lumière route; walking stretches fast-forwarded, first visit and return at 1×. Map: the route’s camera poses from Expedition-33.</small>
+  </section>
+  <section class="compare-band" id="compare" aria-labelledby="compare-title">
+      <div class="hero-compare" data-view="first" data-focus="full">
+        <div class="compare-head">
+          <h2 id="compare-title">Leave for 15 seconds. Come back.</h2>
+          <p>Lumière · each system against its own first visit. Look for the gold “33” and where the three flowerpots stand.</p>
+        </div>
+        <div class="compare-panes">
+          <figure class="compare-pane" data-model="cwm">
+            <figcaption>CWM <span>baseline</span></figcaption>
+            <div class="compare-frame">
+              <div class="compare-layer layer-return"><img src="assets/lumiere-r2-cwm-return.webp" width="640" height="360" loading="lazy" alt="CWM, back at the same camera pose after 15 seconds away. The stone posts and flowerpots have moved."></div>
+              <div class="compare-layer layer-first"><img src="assets/lumiere-r2-cwm-first.webp" width="640" height="360" loading="lazy" alt="CWM, first visit to the Lumière memorial."></div>
+              <span class="pane-badge" aria-hidden="true">First visit</span>
+              <span class="wipe-tags" aria-hidden="true"><span>First visit</span><span>Return</span></span>
+              <span class="wipe-line" aria-hidden="true"><span class="wipe-grip"></span></span>
+              <input class="wipe-slider" type="range" min="0" max="100" step="1" value="50" aria-label="CWM: drag between first visit and return" hidden>
+            </div>
+          </figure>
+          <figure class="compare-pane is-ours" data-model="paintress">
+            <figcaption>Paintress <span>ours</span></figcaption>
+            <div class="compare-frame">
+              <div class="compare-layer layer-return"><img src="assets/lumiere-r2-paintress-return.webp" width="640" height="360" loading="lazy" alt="Paintress, back at the same camera pose after 15 seconds away. The plaque, posts and flowerpots are where they were."></div>
+              <div class="compare-layer layer-first"><img src="assets/lumiere-r2-paintress-first.webp" width="640" height="360" loading="lazy" alt="Paintress, first visit to the Lumière memorial with the gold 33 plaque and three flowerpots."></div>
+              <span class="pane-badge" aria-hidden="true">First visit</span>
+              <span class="wipe-tags" aria-hidden="true"><span>First visit</span><span>Return</span></span>
+              <span class="wipe-line" aria-hidden="true"><span class="wipe-grip"></span></span>
+              <input class="wipe-slider" type="range" min="0" max="100" step="1" value="50" aria-label="Paintress: drag between first visit and return" hidden>
+            </div>
+          </figure>
+        </div>
+        <div class="compare-controls" hidden>
+          <div class="segmented" role="group" aria-label="Show both systems at">
+            <button type="button" data-show="auto" aria-pressed="false">Auto</button>
+            <button type="button" data-show="first" aria-pressed="true">First visit</button>
+            <button type="button" data-show="return" aria-pressed="false">Return</button>
+            <button type="button" data-show="wipe" aria-pressed="false">Drag to compare</button>
+          </div>
+          <div class="segmented" role="group" aria-label="Zoom both views to">
+            <button type="button" data-focus="full" aria-pressed="true">Full frame</button>
+            <button type="button" data-focus="plaque" aria-pressed="false">The “33” plaque</button>
+            <button type="button" data-focus="pots" aria-pressed="false">Flowerpots</button>
+          </div>
+        </div>
+        <p class="compare-note"><a href="assets/lumiere-r2-paintress-route.mp4" data-video="0" data-title="Paintress" data-scene="Lumière · R2 · 15 seconds away"><span class="play-icon" aria-hidden="true"></span>Play the Paintress route</a><a href="#comparisons">All ten systems <span aria-hidden="true">↓</span></a></p>
+      </div>
+  </section>
+  <nav class="research-nav" aria-label="Page sections">
+    <div class="paper research-nav-inner">
+      <div class="research-nav-links"><a href="#abstract">Abstract</a><a href="#paper-film">Film</a><a href="#overview">Overview</a><a href="#expedition-33">Expedition-33</a><a href="#method">Method</a><a href="#comparisons">Models</a><a href="#results">Results</a><a href="#citation">Cite</a></div>
+      <a class="nav-paper" href="https://arxiv.org/abs/2611.28878">Paper <span aria-hidden="true">↗</span></a>
     </div>
-    <small class="art-credit">Concept illustration</small>
+  </nav>
+  <section id="abstract" class="paper section abstract" aria-labelledby="abstract-title">
+    <div class="abstract-grid">
+      <h2 id="abstract-title">Abstract</h2>
+      <p class="lead">Code keeps a generated world’s layout. Paintress also keeps how it looked.</p>
+      <div class="abstract-body">
+        <p>Code world models keep walls and objects where they belong, but the video model that paints them often repaints a place once the camera looks away. Paintress gives the painter a memory. Every generated frame is written into a 3D Gaussian map that shares the scene code’s coordinates, and a refined copy of that map is rendered to guide the next views.</p>
+        <p>Expedition-33 tests this. The camera leaves a target for 15, 30 or 60 seconds and comes back to the same pose. The target is not in the opening image, so each system invents it on the first visit and is scored against what it painted then.</p>
+      </div>
+      <dl class="key-numbers">
+        <div><dt>Details kept on return</dt><dd class="key-value">52.12%</dd><dd>Strongest baseline: 11.52%</dd></div>
+        <div><dt>Appearance error after 60 s away</dt><dd class="key-value">0.1630</dd><dd>Best baselines after only 15 s: <span class="nowrap">0.2579–0.2629</span></dd></div>
+        <div><dt>Target back on return</dt><dd class="key-value">100%</dd><dd>Next best: 72.73%</dd></div>
+        <div><dt>Videos scored</dt><dd class="key-value">1,650</dd><dd>10 systems × 165 settings</dd></div>
+      </dl>
+    </div>
+    <details class="abstract-full">
+      <summary>Read the paper’s abstract</summary>
+      <p>Executable code can preserve a world’s structural layout, yet video renderers frequently alter the appearance of previously visited places once they leave the camera view. We present Paintress, a code-conditioned world model that couples an executable geometric proxy with an independently parameterized 3D Gaussian appearance memory in a shared metric coordinate frame. While the proxy enforces structural and visibility constraints, 3D Gaussians capture the visual realization synthesized by emitted observations. To balance stable incremental fusion with consistent readout, Paintress separates writing from reading: newly emitted frames update a persistent raw Gaussian map under confidence-gated selection, whereas a cloned reader copy is globally refined against the observation archive and rendered with coverage masks to condition generation. We also introduce Expedition-33, a benchmark for generated-appearance retention across 11 static scenes, five route families, and 15, 30, and 60 s target absences (165 settings per system). Excluded from the opening image, targets are synthesized during a shared prefix and scored against each system’s own first visit at matched return cameras. Across ten systems (1,650 videos), Paintress achieves 0.1220 ROI-LPIPS, 0.0613 MAE, and 52.12% detail retention (vs. 0.2731, 0.1401, and 10.91% for CWM), with lower discrepancy at 60 s (0.1630) than CWM, AgentGarten, and Lyra 2.0 achieve at 15 s.</p>
+    </details>
   </section>
-  <section class="paper byline" id="authors" aria-label="Authors and affiliations">
-    <ul class="author-list" aria-label="Authors">
-      <li>Wenqing Tian<sup>1,2</sup></li>
-      <li>Zijian Zhang<sup>2</sup></li>
-      <li>Qiang Liu<sup>1,2</sup></li>
-      <li>Liang Wang<sup>1,2</sup></li>
-    </ul>
-    <ul class="affiliations" aria-label="Affiliations">
-      <li><sup>1</sup> School of Artificial Intelligence, University of Chinese Academy of Sciences</li>
-      <li><sup>2</sup> Institute of Automation, Chinese Academy of Sciences</li>
-    </ul>
-  </section>
-  <nav class="paper research-nav" aria-label="Research contents"><a href="#paper-film">Watch the paper film</a><a href="#overview">Overview</a><a href="#benchmark">First &amp; return</a><a href="#expedition-33">Expedition-33</a><a href="#method">Method</a><a href="#comparisons">Compare models</a><a href="#results">Results</a></nav>
   <section class="paper section explainer" id="paper-film" aria-labelledby="paper-film-title">
     <div class="explainer-copy">
-      <h2 id="paper-film-title">What survives the return?</h2>
-      <p>See how Paintress records the appearance of a place and how Expedition-33 compares ten systems when the camera returns.</p>
-      <p class="caption">4 min 31 sec · English narration and on-screen English captions</p>
-      <div class="film-chapters" role="group" aria-label="Play from a chapter" hidden>
-        <button type="button" data-start="0"><time datetime="PT0S">0:00</time> The Lumière revisit</button>
-        <button type="button" data-start="64"><time datetime="PT64S">1:04</time> How Paintress remembers</button>
-        <button type="button" data-start="157"><time datetime="PT157S">2:37</time> The Expedition-33 benchmark</button>
-        <button type="button" data-start="183"><time datetime="PT183S">3:03</time> Benchmark results</button>
-        <button type="button" data-start="216"><time datetime="PT216S">3:36</time> Six systems on the same route</button>
+      <h2 id="paper-film-title">The paper, on film</h2>
+      <div class="segmented film-switch" role="group" aria-label="Choose a film" hidden>
+        <button type="button" data-film="teaser" aria-pressed="true">Teaser · 0:49</button>
+        <button type="button" data-film="explainer" aria-pressed="false">Explainer · 4:31</button>
+      </div>
+      <div data-film-copy="teaser">
+        <p>Walk away from the Lumière memorial for 15 seconds, come back to the same pose, and see which world models still remember it.</p>
+        <p class="caption">49 sec · no narration · original score · <a href="assets/paintress-teaser-vertical.mp4">Vertical 9:16 cut</a></p>
+      </div>
+      <div data-film-copy="explainer" hidden>
+        <p>A four-and-a-half-minute tour: the Lumière revisit, how Paintress writes and reads its memory, and how Expedition-33 scores ten systems.</p>
+        <p class="caption">4 min 31 sec · English narration and on-screen English captions</p>
+        <div class="film-chapters" role="group" aria-label="Play from a chapter" hidden>
+          <button type="button" data-start="0"><time datetime="PT0S">0:00</time> The Lumière revisit</button>
+          <button type="button" data-start="64"><time datetime="PT64S">1:04</time> How Paintress remembers</button>
+          <button type="button" data-start="157"><time datetime="PT157S">2:37</time> The Expedition-33 benchmark</button>
+          <button type="button" data-start="183"><time datetime="PT183S">3:03</time> Benchmark results</button>
+          <button type="button" data-start="216"><time datetime="PT216S">3:36</time> Six systems on the same route</button>
+        </div>
       </div>
     </div>
     <div class="film-screen">
-    <video id="paper-player" controls controlslist="nodownload" playsinline preload="metadata"
-           width="1920" height="1080" poster="assets/paintress-explainer-poster.webp" aria-labelledby="paper-film-title">
-      <source src="assets/paintress_explainer_en.mp4" type="video/mp4">
+    <video id="paper-player" controls playsinline preload="metadata"
+           width="1920" height="1080" poster="assets/paintress-teaser-poster.jpg" aria-labelledby="paper-film-title">
+      <source src="assets/paintress-teaser.mp4" type="video/mp4">
     </video>
     </div>
   </section>
   <section id="overview" class="paper section" aria-labelledby="overview-title">
     <div class="section-intro">
       <h2 id="overview-title">A world that remembers</h2>
-      <div><p class="lead">What should the camera find when it comes back?</p><p>The first visit gives each place its appearance. Panel D follows the banner and flowerpots at the Lumière memorial as the camera returns to the same view.</p></div>
+      <div><p class="lead">The whole paper in one figure.</p><p>Scene code and a 3D Gaussian memory that grows as the camera moves (B); routes that leave a target and return to the same pose (A, C); the Lumière example from the top of this page (D); and the overall ranking of all ten systems (E).</p></div>
     </div>
     <figure class="paper-figure">
       <a href="assets/paper-overview.webp" aria-label="Enlarge Figure 1">
@@ -86,79 +194,93 @@
       <figcaption><span><strong>Figure 1.</strong> Paintress and Expedition-33. The paired images in panel D compare each system with its own first visit.</span><a href="assets/paper-overview.webp" aria-label="Enlarge Figure 1">Enlarge figure</a></figcaption>
     </figure>
   </section>
-  <section id="benchmark" class="paper section benchmark" aria-labelledby="benchmark-title">
-    <div class="section-intro">
-      <h2 id="benchmark-title">Return to Lumière</h2>
-      <p class="lead">Look for the gold “33” and the three flowerpots.</p>
-    </div>
-    <div class="inspect-layout">
-    <div class="inspect-visual">
-    <div class="pair detail-pair" id="matched-frames">
-      <figure><div class="frame-crop"><img src="assets/lumiere-first.jpg" loading="lazy" width="960" height="540" alt="First visit to the Lumière memorial, with a gold 33 plaque and three flowerpots."></div><figcaption>First visit</figcaption></figure>
-      <figure><div class="frame-crop"><img src="assets/lumiere-return.jpg" loading="lazy" width="960" height="540" alt="Return to the same memorial and flowerpots; their arrangement persists with some changes in detail."></div><figcaption>Matched return</figcaption></figure>
-      <div class="wipe-layer" hidden>
-        <span class="wipe-line" aria-hidden="true"><span class="wipe-grip"></span></span>
-        <input class="wipe-slider" type="range" min="0" max="100" step="1" value="50" aria-label="First visit visible" aria-describedby="wipe-guide">
+  <section id="expedition-33" class="paper section" aria-labelledby="expedition-33-title">
+    <div class="route-study">
+      <div class="route-study-text">
+        <h2 id="expedition-33-title">Expedition-33</h2>
+        <p class="lead">Different journeys end at the same camera poses.</p>
+        <p>Across 11 scenes, five route families take the camera away from a target for 15, 30 or 60 seconds. Each return retraces the first-visit poses so details can be compared from the same angle.</p>
+      </div>
+      <figure class="route-study-map">
+        <div class="rf-map-wrap">
+        <svg class="rf-map" viewBox="-194 -140 326 280" role="img" aria-labelledby="rf-map-title">
+        <title id="rf-map-title">Top view of the five 60-second routes in Lumière. All five share the walk to the first visit, go their own ways through the town, and come back to the same 24 camera poses.</title>
+        <path class="rf-route" data-route="centre" d="M6.1,15.1 7.2,18.7 8.1,19.5 26.8,19.5 29.2,18.8 31.2,17.2 32.3,15.0 32.6,5.8 33.7,2.2 36.6,-1.1 40.7,-2.8 46.7,-2.9 51.6,-1.5 55.9,1.7 58.7,5.9 59.7,8.9 60.0,11.8 60.0,110.5 59.6,113.6 58.6,116.6 57.0,119.4 54.9,121.8 52.6,123.5 50.1,124.8 47.3,125.6 44.5,126.0 -96.1,126.0 -99.6,125.6 -102.6,124.6 -105.3,123.0 -107.7,120.9 -109.4,118.7 -110.8,116.2 -111.6,113.4 -112.0,110.6 -112.0,17.9 -111.6,14.4 -110.5,10.8 -108.6,7.5 -106.3,4.9 -103.8,2.9 -101.0,1.4 -98.0,0.5 -94.9,0.0 -10.5,0.1 -7.1,0.9 -5.1,2.4 -4.4,4.1 -4.4,8.3 -3.9,9.4 -2.8,9.9 1.6,10.0 3.4,10.5 5.0,12.1 6.1,15.1"/>
+        <path class="rf-route" data-route="r2" d="M6.1,15.1 6.8,18.3 7.9,19.5 26.7,19.5 28.8,19.0 30.9,17.6 32.2,15.4 32.8,4.6 33.8,2.0 35.8,-0.5 38.2,-2.0 40.9,-2.9 52.4,-3.0 54.6,-3.4 57.6,-5.1 59.5,-8.0 60.0,-10.8 60.0,-114.2 59.2,-118.2 57.3,-121.5 55.3,-123.5 53.1,-124.8 50.7,-125.7 48.2,-126.0 -100.2,-126.0 -104.3,-125.2 -107.5,-123.3 -109.5,-121.3 -110.9,-119.1 -111.7,-116.7 -112.0,-114.2 -112.0,-11.8 -111.3,-8.1 -109.3,-4.5 -107.5,-2.6 -105.3,-1.2 -103.1,-0.4 -100.5,-0.0 -12.9,0.0 -9.2,0.3 -6.7,1.1 -4.9,2.6 -4.4,4.1 -4.4,8.1 -3.9,9.4 -2.8,9.9 1.9,10.1 3.7,10.7 5.2,12.4 6.1,15.1"/>
+        <path class="rf-route" data-route="r3" d="M6.1,15.1 6.7,18.4 7.9,19.5 26.6,19.5 28.9,19.0 31.0,17.5 32.3,15.1 32.5,6.4 33.0,4.5 34.6,2.8 37.1,1.9 84.5,1.8 87.1,2.2 89.6,3.2 91.8,4.7 93.8,7.0 95.1,9.3 95.8,11.9 96.0,40.1 96.6,43.4 98.3,46.3 101.1,48.7 104.2,49.8 108.9,50.1 111.5,50.7 114.1,52.1 116.4,54.6 117.5,57.0 118.0,60.0 118.0,69.1 116.6,73.5 114.9,76.0 112.4,78.2 109.6,79.4 106.7,80.0 14.0,80.0 11.0,79.6 8.5,78.7 6.3,77.2 4.2,75.0 2.9,72.6 2.2,70.1 2.0,55.0 2.7,52.0 3.8,49.6 5.3,47.8 7.3,46.0 9.7,44.8 12.0,44.2 48.9,44.0 52.5,43.1 55.9,41.0 58.7,37.3 59.9,33.2 60.0,-0.4 59.6,-2.4 58.5,-4.5 56.9,-6.1 54.8,-7.1 52.4,-7.5 38.7,-6.9 34.8,-7.7 33.8,-8.5 32.9,-10.0 32.4,-14.6 31.9,-16.2 30.4,-18.0 28.7,-19.1 26.4,-19.5 7.6,-19.4 6.8,-18.4 5.8,-13.9 4.8,-11.7 3.3,-10.4 -1.0,-9.7 -3.5,-8.0 -5.6,-4.7 -6.5,-0.5 -5.9,3.8 -4.1,7.3 -1.2,9.5 2.5,10.2 4.0,10.9 5.2,12.4 6.1,15.1"/>
+        <path class="rf-route" data-route="r4" d="M6.1,15.1 7.0,18.5 7.9,19.5 28.2,19.2 30.4,18.0 32.1,15.7 32.5,13.9 32.5,6.6 32.9,4.1 34.5,1.0 37.0,-1.4 39.3,-2.5 41.5,-2.9 54.8,-3.0 57.0,-2.6 58.8,-1.3 59.6,0.0 60.0,1.9 60.0,75.5 59.6,77.0 58.5,78.6 56.9,79.6 55.4,80.0 4.9,80.0 2.0,81.0 0.5,82.7 0.0,84.9 -0.0,121.7 -0.8,123.7 -2.7,125.4 -5.1,126.0 -53.0,126.0 -54.9,125.6 -57.1,123.9 -58.0,121.5 -58.0,84.7 -58.5,82.9 -59.8,81.2 -61.5,80.2 -63.0,80.0 -107.4,80.0 -109.7,79.2 -111.4,77.3 -112.0,74.9 -112.0,4.9 -111.3,2.4 -109.3,0.6 -107.1,0.0 -9.9,0.2 -6.7,1.1 -4.9,2.6 -4.4,4.2 -4.4,8.1 -3.9,9.4 -2.8,9.9 1.9,10.1 3.7,10.7 5.2,12.4 6.1,15.1"/>
+        <path class="rf-route" data-route="r5" d="M6.1,15.1 7.1,18.6 7.9,19.5 28.1,19.3 30.4,18.0 32.0,16.0 32.5,14.1 32.5,6.6 33.0,4.0 34.6,0.8 37.3,-1.5 39.4,-2.5 41.6,-3.0 53.0,-3.0 56.1,-2.0 58.7,0.5 59.7,2.5 60.0,4.8 59.9,67.5 59.0,71.3 56.8,74.9 53.6,77.7 50.1,79.4 45.9,80.0 -166.5,80.0 -170.7,79.2 -174.6,77.0 -177.7,73.7 -179.5,69.8 -180.0,66.0 -179.9,12.1 -178.8,8.3 -176.7,5.0 -173.6,2.2 -170.0,0.6 -165.8,0.0 -10.8,0.1 -7.2,0.8 -5.1,2.4 -4.4,4.2 -4.4,8.2 -3.9,9.4 -2.4,10.0 1.6,10.0 3.4,10.5 5.0,12.1 6.1,15.1"/>
+        <path class="rf-shared" d="M18.5,-19.5 7.5,-19.4 6.7,-18.4 5.7,-13.7 4.5,-11.4 2.9,-10.3 -0.3,-9.9 -2.3,-9.0 -4.4,-6.9 -5.8,-4.3 -6.4,-1.8 -6.5,1.1 -5.9,3.9 -4.8,6.3 -3.4,8.1 -1.6,9.4 2.5,10.2 4.0,10.9 5.2,12.4 6.1,15.1"/>
+        <circle class="rf-start" cx="18.5" cy="-19.5" r="3"/>
+        <rect class="rf-target" x="7.0" y="-1.4" width="8" height="8" transform="rotate(45 11.0 2.6)"/>
+        <circle class="rf-pose" cx="4.9" cy="11.8" r="9"/>
+        </svg>
+        <span class="rf-tag" data-route="centre" style="--x:25.8%;--y:92.1%" aria-hidden="true">Centre</span>
+        <span class="rf-tag" data-route="r2" style="--x:25.4%;--y:7.9%" aria-hidden="true">R2</span>
+        <span class="rf-tag" data-route="r3" style="--x:93.2%;--y:78.3%" aria-hidden="true">R3</span>
+        <span class="rf-tag" data-route="r4" style="--x:59.5%;--y:86.8%" aria-hidden="true">R4</span>
+        <span class="rf-tag" data-route="r5" style="--x:6.8%;--y:50.5%" aria-hidden="true">R5</span>
+        </div>
+        <figcaption>
+          <span>Lumière from above: the five 60-second routes, drawn from the benchmark’s camera files.</span>
+          <span class="rf-keys" aria-hidden="true"><span><svg viewBox="0 0 12 12"><rect class="rf-target" x="3" y="3" width="6" height="6" transform="rotate(45 6 6)"/></svg>Target</span><span><svg viewBox="0 0 12 12"><circle class="rf-pose" cx="6" cy="6" r="4.2"/></svg>Shared poses</span><span><svg viewBox="0 0 16 12"><path class="rf-shared" d="M1,6 H15"/></svg>Shared start</span></span>
+        </figcaption>
+      </figure>
+      <div class="route-study-bars">
+        <h3 id="rf-bars-title">When the target is in view</h3>
+        <p>One bar per route, start to finish. Dark stretches: the target is on screen. Rust ticks: the 24 shared poses, at the first visit and at the return. In between, every route keeps the target out of sight for exactly 60 seconds. Select a route to trace it on the map.</p>
+        <ol class="rf-bars" aria-labelledby="rf-bars-title">
+        <li><button type="button" class="rf-row" data-route="centre" aria-pressed="false" aria-label="Centre: 86 seconds, 659 metres. Show on the map"><span class="rf-name">Centre</span><svg class="rf-bar" viewBox="0 0 90.25 10" preserveAspectRatio="none" aria-hidden="true"><rect class="rf-track" width="86.29" height="10"/><rect x="2.96" width="6.62" height="10"/><rect x="69.54" width="0.04" height="10"/><rect x="69.62" width="16.67" height="10"/><rect class="rf-poses" x="6.67" width="1" height="10"/><rect class="rf-poses" x="85.29" width="1" height="10"/></svg><span class="rf-meta">86 s, 659 m</span></button></li>
+        <li><button type="button" class="rf-row" data-route="r2" aria-pressed="false" aria-label="R2: 86 seconds, 662 metres. Show on the map"><span class="rf-name">R2</span><svg class="rf-bar" viewBox="0 0 90.25 10" preserveAspectRatio="none" aria-hidden="true"><rect class="rf-track" width="85.83" height="10"/><rect x="2.96" width="7.08" height="10"/><rect x="10.08" width="0.08" height="10"/><rect x="70.12" width="15.71" height="10"/><rect class="rf-poses" x="6.67" width="1" height="10"/><rect class="rf-poses" x="84.83" width="1" height="10"/></svg><span class="rf-meta">86 s, 662 m</span></button></li>
+        <li><button type="button" class="rf-row" data-route="r3" aria-pressed="false" aria-label="R3: 75 seconds, 598 metres. Show on the map"><span class="rf-name">R3</span><svg class="rf-bar" viewBox="0 0 90.25 10" preserveAspectRatio="none" aria-hidden="true"><rect class="rf-track" width="74.62" height="10"/><rect x="2.96" width="7.04" height="10"/><rect x="69.96" width="4.67" height="10"/><rect class="rf-poses" x="6.67" width="1" height="10"/><rect class="rf-poses" x="73.62" width="1" height="10"/></svg><span class="rf-meta">75 s, 598 m</span></button></li>
+        <li><button type="button" class="rf-row" data-route="r4" aria-pressed="false" aria-label="R4: 87 seconds, 670 metres. Show on the map"><span class="rf-name">R4</span><svg class="rf-bar" viewBox="0 0 90.25 10" preserveAspectRatio="none" aria-hidden="true"><rect class="rf-track" width="86.92" height="10"/><rect x="2.96" width="7.08" height="10"/><rect x="10.08" width="0.04" height="10"/><rect x="70.08" width="0.04" height="10"/><rect x="70.17" width="16.75" height="10"/><rect class="rf-poses" x="6.67" width="1" height="10"/><rect class="rf-poses" x="85.92" width="1" height="10"/></svg><span class="rf-meta">87 s, 670 m</span></button></li>
+        <li><button type="button" class="rf-row" data-route="r5" aria-pressed="false" aria-label="R5: 90 seconds, 709 metres. Show on the map"><span class="rf-name">R5</span><svg class="rf-bar" viewBox="0 0 90.25 10" preserveAspectRatio="none" aria-hidden="true"><rect class="rf-track" width="90.25" height="10"/><rect x="2.96" width="7.17" height="10"/><rect x="70.08" width="20.17" height="10"/><rect class="rf-poses" x="6.67" width="1" height="10"/><rect class="rf-poses" x="89.25" width="1" height="10"/></svg><span class="rf-meta">90 s, 709 m</span></button></li>
+        <li class="rf-axis" aria-hidden="true"><span></span><span class="rf-ticks"><span style="--x:0.00%">0 s</span><span style="--x:33.24%">30 s</span><span style="--x:66.48%">60 s</span><span style="--x:99.72%">90 s</span></span><span></span></li>
+        </ol>
       </div>
     </div>
-    <div class="wipe-actions" hidden>
-      <button type="button" data-split="100">First visit</button>
-      <span id="wipe-guide">Drag to compare</span>
-      <button type="button" data-split="0">Matched return</button>
-    </div>
-    </div>
-    <div class="inspect-settings">
-      <fieldset class="detail-controls">
-        <legend>Focus on</legend>
-        <label><input type="radio" name="detail" value="full" checked>Full frame</label>
-        <label><input type="radio" name="detail" value="plaque">The plaque</label>
-        <label><input type="radio" name="detail" value="pots">Flowerpots</label>
-      </fieldset>
-      <fieldset class="view-controls" hidden>
-        <legend>View</legend>
-        <label><input type="radio" name="compare-view" value="wipe" checked>Wipe</label>
-        <label><input type="radio" name="compare-view" value="pair">Side by side</label>
-      </fieldset>
-      <p class="inspect-note">Paintress generated both views. The camera turns away from the memorial, then returns to the same spot.</p>
-      <a class="route-link" href="assets/lumiere-revisit.mp4" data-video="0">Play the full route</a>
-    </div>
-    </div>
-  </section>
-
-  <section id="expedition-33" class="paper section" aria-labelledby="expedition-33-title">
-    <div class="section-intro">
-      <h2 id="expedition-33-title">Expedition-33</h2>
-      <div><p class="lead">Different journeys end at the same camera poses.</p><p>Across 11 scenes, five route families take the camera away from a target for 15, 30 or 60 seconds. Each return retraces the first-visit poses so details can be compared from the same angle.</p></div>
-    </div>
-    <figure class="paper-figure">
+    <figure class="paper-figure is-compact">
       <a href="assets/paper-benchmark.webp" aria-label="Enlarge Figure 2">
         <img src="assets/paper-benchmark-small.webp"
              srcset="assets/paper-benchmark-small.webp 1100w, assets/paper-benchmark.webp 2982w"
-             sizes="(max-width: 700px) 100vw, (max-width: 1500px) 93vw, 1400px"
+             sizes="(max-width: 800px) 100vw, 560px"
              width="2982" height="1533" loading="lazy" alt="Benchmark construction from authored scene geometry and target cameras to branched routes, validation and scoring masks.">
       </a>
-      <figcaption><span><strong>Figure 2.</strong> How a scene becomes a revisit test. Panel (d) shows the routes, and panel (e) shows the target leaving and re-entering view.</span><a href="assets/paper-benchmark.webp" aria-label="Enlarge Figure 2">Enlarge figure</a></figcaption>
+      <figcaption><span><strong>Figure 2.</strong> How a scene becomes a revisit test. Panel (d) shows the routes, and panel (e) shows the target leaving and re-entering view. Reference images in panels (a) and (c): the Lumière environment from <cite>Clair Obscur: Expedition 33</cite> by Sandfall Interactive, as shared by Lead Environment Artist <a href="https://www.artstation.com/artwork/a06zLz">Carla Devèze</a>.</span><a class="figure-open" href="assets/paper-benchmark.webp">Open Figure 2 full size</a></figcaption>
     </figure>
   </section>
   <section id="method" class="paper section" aria-labelledby="method-title">
-    <div class="section-intro">
-      <h2 id="method-title">How Paintress remembers</h2>
-      <div><p class="lead">Geometry fixes the layout. A separate memory stores what the camera saw.</p><p>The scene code and a persistent 3D Gaussian map share a coordinate system. Before generation, a reader refines a copy of the map against past views. Newly generated frames then update the persistent map.</p></div>
+    <div class="code-paint">
+      <div class="code-paint-text">
+        <h2 id="method-title">How Paintress remembers</h2>
+        <p class="lead">Geometry fixes the layout. A separate memory stores what the camera saw.</p>
+        <p>The scene code and a persistent 3D Gaussian map share a coordinate system. Before generation, a reader refines a copy of the map against past views. Newly generated frames then update the persistent map.</p>
+      </div>
+      <figure class="code-paint-figure">
+        <div class="wb-compare">
+          <img src="assets/method-paint.webp" width="624" height="322" loading="lazy" alt="Paintress at the Lumière first-visit camera: the memorial, the steps and the square, painted.">
+          <img class="wb-code" src="assets/method-whitebox.webp" width="624" height="322" loading="lazy" alt="The scene code rendered at the same camera as an untextured whitebox: the same memorial, steps and buildings in grey.">
+          <span class="wipe-line" aria-hidden="true"><span class="wipe-grip"></span></span>
+          <span class="wipe-tags" aria-hidden="true"><span>Scene code</span><span>Paintress</span></span>
+          <input class="wipe-slider wb-slider" type="range" min="0" max="100" step="1" value="50" aria-label="Drag between the scene code and the Paintress frame">
+        </div>
+        <figcaption>One camera, two layers. Left of the line, the scene code rendered as a whitebox (from Figure 2b); right of it, the frame Paintress paints on that layout.</figcaption>
+      </figure>
     </div>
-    <figure class="paper-figure">
+    <figure class="paper-figure is-compact">
       <a href="assets/paper-architecture.webp" aria-label="Enlarge Figure 3">
         <img src="assets/paper-architecture-small.webp"
              srcset="assets/paper-architecture-small.webp 1100w, assets/paper-architecture.webp 2982w"
-             sizes="(max-width: 700px) 100vw, (max-width: 1500px) 93vw, 1400px"
+             sizes="(max-width: 800px) 100vw, 560px"
              width="2982" height="978" loading="lazy" alt="Paintress architecture showing proxy and memory renderings, video generation, new views and updates to the persistent 3D memory.">
       </a>
-      <figcaption><span><strong>Figure 3.</strong> The Paintress architecture. Follow the new frames into the memory update on the right, then the refined reader back to the next camera view.</span><a href="assets/paper-architecture.webp" aria-label="Enlarge Figure 3">Enlarge figure</a></figcaption>
+      <figcaption><span><strong>Figure 3.</strong> The Paintress architecture. Follow the new frames into the memory update on the right, then the refined reader back to the next camera view.</span><a class="figure-open" href="assets/paper-architecture.webp">Open Figure 3 full size</a></figcaption>
     </figure>
   </section>
   <section id="comparisons" class="paper section" aria-labelledby="comparisons-title">
     <div class="section-intro">
       <h2 id="comparisons-title">Compare the models</h2>
-      <div><p class="lead">What survives when the camera returns?</p><p>Each pair shows one model’s first view and its return to the same camera pose after the target has been out of sight for 15 seconds.</p></div>
+      <div><p class="lead">Ten systems, one route, the same return pose.</p><p>Each pair shows one system’s first view and its return to the same camera pose after the target has been out of sight for 15 seconds. The note under each pair sums up that system across all 165 settings.</p></div>
     </div>
     <div class="model-toolbar">
       <fieldset class="model-route" hidden>
@@ -190,6 +312,7 @@
           <button type="button" data-frame="firstFrame">First visit</button>
           <button type="button" data-frame="returnFrame">Matched return</button>
         </div>
+        <figure class="route-map wall-map" aria-hidden="true" hidden><svg viewBox="-31 -23.5 67 47" preserveAspectRatio="xMidYMid meet"></svg></figure>
       </div>
       <p class="wall-message caption" role="status"></p>
     </section>
@@ -203,6 +326,7 @@
             <span class="visit-frame"><img src="assets/lumiere-r2-paintress-first.webp" width="640" height="360" loading="lazy" alt=""><span>First visit</span></span>
             <span class="visit-frame"><img src="assets/lumiere-r2-paintress-return.webp" width="640" height="360" loading="lazy" alt=""><span>Return · 15 s away</span></span>
           </button>
+          <p class="model-note"><strong>Remembers.</strong> The target is back on every return, with 52.12% of its details kept.</p>
         </article>
         <article class="model-example">
           <div class="model-heading">
@@ -213,6 +337,7 @@
             <span class="visit-frame"><img src="assets/lumiere-r2-cwm-first.webp" width="640" height="360" loading="lazy" alt=""><span>First visit</span></span>
             <span class="visit-frame"><img src="assets/lumiere-r2-cwm-return.webp" width="640" height="360" loading="lazy" alt=""><span>Return · 15 s away</span></span>
           </button>
+          <p class="model-note"><strong>Repaints on return.</strong> Keeps 10.91% of details, and the target tends to reappear early.</p>
         </article>
         <article class="model-example">
           <div class="model-heading">
@@ -223,6 +348,7 @@
             <span class="visit-frame"><img src="assets/lumiere-r2-streaming-cwm-first.webp" width="640" height="360" loading="lazy" alt=""><span>First visit</span></span>
             <span class="visit-frame"><img src="assets/lumiere-r2-streaming-cwm-return.webp" width="640" height="360" loading="lazy" alt=""><span>Return · 15 s away</span></span>
           </button>
+          <p class="model-note"><strong>Loses the target.</strong> The target is back in a third of returns (32.73%); 3.03% of details kept.</p>
         </article>
         <article class="model-example">
           <div class="model-heading">
@@ -233,6 +359,7 @@
             <span class="visit-frame"><img src="assets/lumiere-r2-agentgarten-first.webp" width="640" height="360" loading="lazy" alt=""><span>First visit</span></span>
             <span class="visit-frame"><img src="assets/lumiere-r2-agentgarten-return.webp" width="640" height="360" loading="lazy" alt=""><span>Return · 15 s away</span></span>
           </button>
+          <p class="model-note"><strong>Strongest baseline.</strong> The target is back in 72.73% of returns, but only 11.52% of details survive.</p>
         </article>
         <article class="model-example">
           <div class="model-heading">
@@ -243,6 +370,7 @@
             <span class="visit-frame"><img src="assets/lumiere-r2-gen3c-first.webp" width="640" height="360" loading="lazy" alt=""><span>First visit</span></span>
             <span class="visit-frame"><img src="assets/lumiere-r2-gen3c-return.webp" width="640" height="360" loading="lazy" alt=""><span>Return · 15 s away</span></span>
           </button>
+          <p class="model-note"><strong>Breaks up.</strong> The target is back in 1.21% of returns, and no return frame is rated sharp.</p>
         </article>
         <article class="model-example">
           <div class="model-heading">
@@ -253,6 +381,7 @@
             <span class="visit-frame"><img src="assets/lumiere-r2-spmem-first.webp" width="640" height="360" loading="lazy" alt=""><span>First visit</span></span>
             <span class="visit-frame"><img src="assets/lumiere-r2-spmem-return.webp" width="640" height="360" loading="lazy" alt=""><span>Return · 15 s away</span></span>
           </button>
+          <p class="model-note"><strong>Never comes back.</strong> No return shows the target, and no return frame is rated sharp.</p>
         </article>
         <article class="model-example">
           <div class="model-heading">
@@ -263,6 +392,7 @@
             <span class="visit-frame"><img src="assets/lumiere-r2-alaya-evoke-first.webp" width="640" height="360" loading="lazy" alt=""><span>First visit</span></span>
             <span class="visit-frame"><img src="assets/lumiere-r2-alaya-evoke-return.webp" width="640" height="360" loading="lazy" alt=""><span>Return · 15 s away</span></span>
           </button>
+          <p class="model-note"><strong>Sharp, but the wrong place.</strong> The sharpest returns (82.42%), yet the target appears in only 1.21%.</p>
         </article>
         <article class="model-example">
           <div class="model-heading">
@@ -273,6 +403,7 @@
             <span class="visit-frame"><img src="assets/lumiere-r2-hy-worldplay-first.webp" width="640" height="360" loading="lazy" alt=""><span>First visit</span></span>
             <span class="visit-frame"><img src="assets/lumiere-r2-hy-worldplay-return.webp" width="640" height="360" loading="lazy" alt=""><span>Return · 15 s away</span></span>
           </button>
+          <p class="model-note"><strong>Similar, but empty.</strong> Second-best ROI-LPIPS because stalled or uniform frames match themselves; the target never appears.</p>
         </article>
         <article class="model-example">
           <div class="model-heading">
@@ -283,6 +414,7 @@
             <span class="visit-frame"><img src="assets/lumiere-r2-lyra-2-0-first.webp" width="640" height="360" loading="lazy" alt=""><span>First visit</span></span>
             <span class="visit-frame"><img src="assets/lumiere-r2-lyra-2-0-return.webp" width="640" height="360" loading="lazy" alt=""><span>Return · 15 s away</span></span>
           </button>
+          <p class="model-note"><strong>Back too soon.</strong> The target often reappears ahead of schedule; 7.88% of details kept.</p>
         </article>
         <article class="model-example">
           <div class="model-heading">
@@ -293,29 +425,48 @@
             <span class="visit-frame"><img src="assets/lumiere-r2-matrix-game-4-first.webp" width="640" height="360" loading="lazy" alt=""><span>First visit</span></span>
             <span class="visit-frame"><img src="assets/lumiere-r2-matrix-game-4-return.webp" width="640" height="360" loading="lazy" alt=""><span>Return · 15 s away</span></span>
           </button>
+          <p class="model-note"><strong>Rarely returns.</strong> The target is back in 6.67% of returns; 0.61% of details kept.</p>
         </article>
     </div>
+    <button type="button" class="model-more" aria-expanded="false" hidden>Show the other six systems</button>
   </section>
   <section id="results" class="paper section" aria-labelledby="results-title">
     <div class="section-intro">
       <h2 id="results-title">Results</h2>
-      <div><p class="lead">Paintress retains 52.12% of predefined details on return. AgentGarten, the strongest baseline on this measure, retains 11.52%.</p><p>Each system was tested in 165 settings. A detail counts when the system generates it on the first visit and preserves it on return.</p></div>
+      <div><p class="lead">Paintress ranks first on every appearance metric. The widest gap is in the details it keeps.</p><p>Each system was tested in 165 settings. A detail counts when the system generates it on the first visit and preserves it on return.</p></div>
     </div>
-    <nav class="result-index" aria-label="Jump to a result"><a href="#table-3">Appearance</a><a href="#table-4">Timing</a><a href="#table-5">Visual quality</a></nav>
+    <nav class="result-index" aria-label="Jump to a result"><a href="#retention">Detail retention</a><a href="#table-3">Appearance</a><a href="#table-4">Timing</a><a href="#table-5">Visual quality</a></nav>
+    <figure class="retention-chart" id="retention" aria-labelledby="retention-title">
+      <figcaption id="retention-title"><strong>Detail retention on return</strong><span>Share of predefined target details that a system paints on the first visit and still shows on return, averaged over 165 settings. Hover or focus a bar for its value; every number is also in Table 3.</span></figcaption>
+      <div class="bar-chart" role="list" aria-label="Detail retention by system">
+        <div class="bar-row is-ours" role="listitem" data-coverage="86.06"><span class="bar-name">Paintress</span><span class="bar-track"><span class="bar" style="--v:52.12"></span><span class="bar-value">52.12%</span></span></div>
+        <div class="bar-row" role="listitem" data-coverage="67.88"><span class="bar-name">AgentGarten</span><span class="bar-track"><span class="bar" style="--v:11.52"></span><span class="bar-value">11.52%</span></span></div>
+        <div class="bar-row" role="listitem" data-coverage="60.00"><span class="bar-name">CWM</span><span class="bar-track"><span class="bar" style="--v:10.91"></span><span class="bar-value sr-only">10.91%</span></span></div>
+        <div class="bar-row" role="listitem" data-coverage="43.64"><span class="bar-name">Lyra 2.0</span><span class="bar-track"><span class="bar" style="--v:7.88"></span><span class="bar-value sr-only">7.88%</span></span></div>
+        <div class="bar-row" role="listitem" data-coverage="50.30"><span class="bar-name">Streaming CWM</span><span class="bar-track"><span class="bar" style="--v:3.03"></span><span class="bar-value sr-only">3.03%</span></span></div>
+        <div class="bar-row" role="listitem" data-coverage="18.79"><span class="bar-name">Matrix-Game-4</span><span class="bar-track"><span class="bar" style="--v:0.61"></span><span class="bar-value sr-only">0.61%</span></span></div>
+        <div class="bar-row" role="listitem" data-coverage="39.39"><span class="bar-name">Alaya-EVOKE</span><span class="bar-track"><span class="bar" style="--v:0.24"></span><span class="bar-value sr-only">0.24%</span></span></div>
+        <div class="bar-row" role="listitem" data-coverage="10.30"><span class="bar-name">GEN3C</span><span class="bar-track"><span class="bar" style="--v:0.00"></span><span class="bar-value sr-only">0.00%</span></span></div>
+        <div class="bar-row" role="listitem" data-coverage="10.91"><span class="bar-name">SPMem</span><span class="bar-track"><span class="bar" style="--v:0.00"></span><span class="bar-value sr-only">0.00%</span></span></div>
+        <div class="bar-row" role="listitem" data-coverage="0.00"><span class="bar-name">HY-WorldPlay</span><span class="bar-track"><span class="bar" style="--v:0.00"></span><span class="bar-value sr-only">0.00%</span></span></div>
+      </div>
+      <div class="bar-axis" aria-hidden="true"><span style="--t:0">0</span><span style="--t:10">10</span><span style="--t:20">20</span><span style="--t:30">30</span><span style="--t:40">40</span><span style="--t:50">50</span><span style="--t:60">60%</span></div>
+      <div class="bar-tip" hidden><strong class="tip-value"></strong><span class="tip-name"></span><span class="tip-extra"></span></div>
+    </figure>
     <article class="result-block" id="table-3" aria-labelledby="table-3-title">
       <h3 id="table-3-title">Table 3. Appearance consistency and detail retention</h3>
-      <p>Results are averaged across the 15, 30 and 60 second absence tiers. Detail retention counts predefined attributes both established and retained. Conditional retention counts only attributes established on the first visit. ROI-LPIPS through SSIM measure target-region appearance. R and MG refer to whole frames. A dash marks an undefined aggregate.</p>
+      <p>Results are averaged across the 15, 30 and 60 second absence tiers. Detail retention counts predefined attributes both established and retained. Conditional retention counts only attributes established on the first visit. ROI-LPIPS through SSIM measure target-region appearance. R and MG refer to whole frames. A dash marks an undefined aggregate. Bold marks the best value in each column.</p>
       <p class="caption scroll-hint" id="table-3-hint" hidden>Scroll across to see all metrics.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-3-title">
         <table aria-labelledby="table-3-title">
           <thead><tr><th scope="col">System</th><th scope="col">First-visit coverage (%) ↑</th><th scope="col">Detail retention (%) ↑</th><th scope="col">Conditional retention (%) ↑</th><th scope="col">ROI-LPIPS ↓</th><th scope="col">MAE ↓</th><th scope="col">MSE ↓</th><th scope="col">PSNR (dB) ↑</th><th scope="col">SSIM ↑</th><th scope="col">Revisit error (R) ↓</th><th scope="col">Memory gain (MG) ↑</th></tr></thead>
           <tbody>
-            <tr class="ours"><th scope="row">Paintress</th><td>86.06</td><td>52.12</td><td>57.58</td><td>0.1220</td><td>0.0613</td><td>0.0060</td><td>24.35</td><td>0.5511</td><td>0.0739</td><td>0.1068</td></tr>
+            <tr class="ours"><th scope="row">Paintress</th><td class="best">86.06</td><td class="best">52.12</td><td class="best">57.58</td><td class="best">0.1220</td><td class="best">0.0613</td><td class="best">0.0060</td><td class="best">24.35</td><td class="best">0.5511</td><td class="best">0.0739</td><td class="best">0.1068</td></tr>
             <tr><th scope="row">CWM</th><td>60.00</td><td>10.91</td><td>18.79</td><td>0.2731</td><td>0.1401</td><td>0.0342</td><td>15.75</td><td>0.3415</td><td>0.1644</td><td>0.0305</td></tr>
             <tr><th scope="row">Streaming CWM</th><td>50.30</td><td>3.03</td><td>6.06</td><td>0.2777</td><td>0.1583</td><td>0.0442</td><td>14.71</td><td>0.2289</td><td>0.1465</td><td>0.0116</td></tr>
             <tr><th scope="row">AgentGarten</th><td>67.88</td><td>11.52</td><td>16.97</td><td>0.2699</td><td>0.1420</td><td>0.0492</td><td>15.96</td><td>0.3971</td><td>0.1536</td><td>0.0302</td></tr>
             <tr><th scope="row">GEN3C</th><td>10.30</td><td>0.00</td><td>0.00</td><td>0.3543</td><td>0.1954</td><td>0.0649</td><td>12.97</td><td>0.4075</td><td>0.1932</td><td>−0.0014</td></tr>
-            <tr><th scope="row">SPMem</th><td>10.91</td><td>0.00</td><td>—</td><td>0.4374</td><td>0.2439</td><td>0.0970</td><td>11.22</td><td>0.3140</td><td>0.1931</td><td>—</td></tr>
+            <tr><th scope="row">SPMem</th><td>10.91</td><td>0.00</td><td>0.00</td><td>0.4374</td><td>0.2439</td><td>0.0970</td><td>11.22</td><td>0.3140</td><td>0.1931</td><td>—</td></tr>
             <tr><th scope="row">Alaya-EVOKE</th><td>39.39</td><td>0.24</td><td>0.67</td><td>0.3266</td><td>0.1846</td><td>0.0639</td><td>13.10</td><td>0.3106</td><td>0.1749</td><td>0.0120</td></tr>
             <tr><th scope="row">HY-WorldPlay</th><td>0.00</td><td>0.00</td><td>—</td><td>0.1810</td><td>0.1474</td><td>0.0462</td><td>18.55</td><td>0.3195</td><td>0.1272</td><td>0.0342</td></tr>
             <tr><th scope="row">Lyra 2.0</th><td>43.64</td><td>7.88</td><td>26.06</td><td>0.2673</td><td>0.1710</td><td>0.0548</td><td>13.62</td><td>0.2433</td><td>0.1596</td><td>0.0342</td></tr>
@@ -333,15 +484,17 @@
       </a>
       <figcaption><span><strong>Figure 4.</strong> After 60 seconds out of view, the target in Paintress is closer in appearance to its first visit than in AgentGarten, Lyra 2.0 or CWM after 15 seconds. Paintress scores 0.1630 on ROI-LPIPS at 60 seconds. The three baselines score 0.2579 to 0.2629 at 15 seconds. Lower values indicate a closer match.</span><a href="assets/paper-returns.webp" aria-label="Enlarge Figure 4">Enlarge figure</a></figcaption>
     </figure>
+    <details class="more-results">
+      <summary>More results <span>Table 4, target timing · Table 5, visual quality on return</span></summary>
     <article class="result-block" id="table-4" aria-labelledby="table-4-title">
       <h3 id="table-4-title">Table 4. Target-visibility timing</h3>
-      <p>Estimable is the share of videos for which the absence interval could be bounded. Brackets give the lower and upper measurement bounds. Negative signed bias means the measured absence was shorter than scheduled. A dash marks an undefined aggregate.</p>
+      <p>Estimable is the share of videos for which the absence interval could be bounded. Brackets give the lower and upper measurement bounds. Negative signed bias means the measured absence was shorter than scheduled. A dash marks an undefined aggregate. Bold marks the best value where both bounds agree.</p>
       <p class="caption scroll-hint" id="table-4-hint" hidden>Scroll across to see all metrics.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-4-title">
         <table aria-labelledby="table-4-title">
           <thead><tr><th scope="col">System</th><th scope="col">Estimable (%) ↑</th><th scope="col">Departure error (s) ↓</th><th scope="col">Reappearance error (s) ↓</th><th scope="col">Boundary error (s) ↓</th><th scope="col">Duration error (s) ↓</th><th scope="col">Relative duration error ↓</th><th scope="col">Signed duration bias (s)</th></tr></thead>
           <tbody>
-            <tr class="ours"><th scope="row">Paintress</th><td>100.00</td><td>[0.25, 0.97]</td><td>[1.83, 5.22]</td><td>[1.04, 3.09]</td><td>[1.69, 5.75]</td><td>[5.45%, 18.18%]</td><td>[−1.93, +2.34]</td></tr>
+            <tr class="ours"><th scope="row">Paintress</th><td class="best">100.00</td><td>[0.25, 0.97]</td><td class="best">[1.83, 5.22]</td><td class="best">[1.04, 3.09]</td><td class="best">[1.69, 5.75]</td><td class="best">[5.45%, 18.18%]</td><td>[−1.93, +2.34]</td></tr>
             <tr><th scope="row">CWM</th><td>44.85</td><td>[0.62, 1.25]</td><td>[8.42, 11.45]</td><td>[4.56, 6.33]</td><td>[7.85, 11.39]</td><td>[17.58%, 29.70%]</td><td>[−6.17, −2.44]</td></tr>
             <tr><th scope="row">Streaming CWM</th><td>32.73</td><td>[1.05, 1.95]</td><td>[7.27, 9.73]</td><td>[4.06, 5.60]</td><td>[6.87, 9.90]</td><td>[20.61%, 32.12%]</td><td>[−1.65, +1.94]</td></tr>
             <tr><th scope="row">AgentGarten</th><td>68.48</td><td>[0.36, 0.83]</td><td>[3.39, 7.04]</td><td>[1.87, 3.92]</td><td>[3.18, 7.11]</td><td>[10.30%, 24.24%]</td><td>[−0.07, +4.41]</td></tr>
@@ -357,19 +510,19 @@
     </article>
     <article class="result-block" id="table-5" aria-labelledby="table-5-title">
       <h3 id="table-5-title">Table 5. Visual quality on return</h3>
-      <p>Each column reports a percentage. Alaya-EVOKE produces sharp frames in 82.42% of cases, but the intended target appears in only 1.21%.</p>
+      <p>Each column reports a percentage. Bold marks the best value in each column. Alaya-EVOKE produces sharp frames in 82.42% of cases, but the intended target appears in only 1.21%.</p>
       <p class="caption scroll-hint" id="table-5-hint" hidden>Scroll across to see all metrics.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-5-title">
         <table aria-labelledby="table-5-title">
           <thead><tr><th scope="col">System</th><th scope="col">Target exists ↑</th><th scope="col">Attributes readable ↑</th><th scope="col">Sharp ↑</th><th scope="col">Artifact-free ↑</th><th scope="col">Plausible structure ↑</th></tr></thead>
           <tbody>
-            <tr class="ours"><th scope="row">Paintress</th><td>100.00</td><td>79.39</td><td>81.82</td><td>78.79</td><td>100.00</td></tr>
+            <tr class="ours"><th scope="row">Paintress</th><td class="best">100.00</td><td class="best">79.39</td><td>81.82</td><td>78.79</td><td class="best">100.00</td></tr>
             <tr><th scope="row">CWM</th><td>47.88</td><td>23.64</td><td>30.91</td><td>41.21</td><td>28.48</td></tr>
             <tr><th scope="row">Streaming CWM</th><td>32.73</td><td>25.45</td><td>47.27</td><td>18.79</td><td>13.33</td></tr>
             <tr><th scope="row">AgentGarten</th><td>72.73</td><td>52.73</td><td>67.88</td><td>59.39</td><td>57.58</td></tr>
             <tr><th scope="row">GEN3C</th><td>1.21</td><td>0.61</td><td>0.00</td><td>0.00</td><td>0.00</td></tr>
             <tr><th scope="row">SPMem</th><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr>
-            <tr><th scope="row">Alaya-EVOKE</th><td>1.21</td><td>1.82</td><td>82.42</td><td>80.00</td><td>13.33</td></tr>
+            <tr><th scope="row">Alaya-EVOKE</th><td>1.21</td><td>1.82</td><td class="best">82.42</td><td class="best">80.00</td><td>13.33</td></tr>
             <tr><th scope="row">HY-WorldPlay</th><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr>
             <tr><th scope="row">Lyra 2.0</th><td>24.85</td><td>24.24</td><td>61.21</td><td>51.52</td><td>26.06</td></tr>
             <tr><th scope="row">Matrix-Game-4</th><td>6.67</td><td>7.88</td><td>45.45</td><td>24.24</td><td>5.45</td></tr>
@@ -377,12 +530,38 @@
         </table>
       </div>
     </article>
+    </details>
+  </section>
+  <section id="citation" class="paper section citation" aria-labelledby="citation-title">
+    <div class="section-intro">
+      <h2 id="citation-title">Citation</h2>
+      <div><p class="lead">If Paintress or Expedition-33 helps your work, please cite the paper.</p><p><a href="https://arxiv.org/abs/2611.28878">arXiv:2611.28878</a></p></div>
+    </div>
+    <pre class="bibtex"><code id="bibtex">@misc{tian2026eidetic,
+  title         = {Eidetic Code World Model},
+  author        = {Wenqing Tian and Zijian Zhang and Qiang Liu and Liang Wang},
+  year          = {2026},
+  eprint        = {2611.28878},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2611.28878}
+}</code></pre>
+    <div class="citation-actions" hidden>
+      <button type="button" class="copy-bibtex">Copy BibTeX</button>
+      <span class="copy-status" role="status"></span>
+    </div>
   </section>
 </main>
-<footer class="paper"><span>Eidetic Code World Model</span><a href="#top">Back to top ↑</a></footer>
+<footer class="paper">
+  <p class="footer-note">Paintress, Expedition-33 and the benchmark’s scene names are a homage to <cite>Clair Obscur: Expedition 33</cite> by Sandfall Interactive. The Lumière reference images in Figure 2 come from <a href="https://www.artstation.com/artwork/a06zLz">Carla Devèze’s ArtStation post</a>. This is independent academic research, not affiliated with or endorsed by Sandfall Interactive. The teaser’s music is an original score played with samples from <a href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano V3</a> by Alexander Holm (CC BY 3.0) and <a href="https://github.com/sgossner/VSCO-2-CE">VSCO-2 Community Edition</a> (CC0).</p>
+  <div class="footer-row"><span>Eidetic Code World Model</span><a href="#top">Back to top ↑</a></div>
+</footer>
 <dialog id="viewer" aria-labelledby="film-title">
   <div class="film-head"><h2 id="film-title">Lumière revisit</h2><form method="dialog"><button type="submit" autofocus>Close</button></form></div>
-  <video controls controlslist="nodownload" playsinline preload="none" aria-label="Paintress returns to the Lumière memorial"></video>
+  <div class="film-frame">
+    <video controls playsinline preload="none" aria-label="Paintress returns to the Lumière memorial"></video>
+    <figure class="route-map film-map" aria-hidden="true" hidden><svg viewBox="-31 -23.5 67 47" preserveAspectRatio="xMidYMid meet"></svg></figure>
+  </div>
   <div class="film-jumps" role="group" aria-label="Compare matched frames"><button type="button" data-jump="0">First visit</button><button type="button" data-jump="1">Matched return</button><output aria-live="polite"></output></div>
   <div class="film-foot"><span>Lumière · Paintress</span></div>
 </dialog>
@@ -393,6 +572,11 @@
     <figure><figcaption>First visit</figcaption><img src="assets/lumiere-r2-paintress-first.webp" loading="lazy" width="640" height="360" alt=""></figure>
     <figure><figcaption>Matched return</figcaption><img src="assets/lumiere-r2-paintress-return.webp" loading="lazy" width="640" height="360" alt=""></figure>
   </div>
+</dialog>
+<dialog id="figure-viewer" aria-labelledby="figure-viewer-title" aria-describedby="figure-viewer-caption">
+  <div class="film-head"><h2 id="figure-viewer-title">Figure</h2><div class="figure-tools"><button type="button" class="figure-zoom" aria-pressed="false">Zoom in</button><form method="dialog"><button>Close</button></form></div></div>
+  <div class="figure-stage" tabindex="0" aria-label="Figure, scrollable when zoomed"><img alt="" draggable="false"></div>
+  <p class="figure-caption" id="figure-viewer-caption"></p>
 </dialog>
 </body>
 </html>
