@@ -154,11 +154,16 @@
       <h2 id="paper-film-title">The paper, on film</h2>
       <div class="segmented film-switch" role="group" aria-label="Choose a film" hidden>
         <button type="button" data-film="teaser" aria-pressed="true">Teaser · 0:49</button>
+        <button type="button" data-film="short" aria-pressed="false">Short · 0:41</button>
         <button type="button" data-film="explainer" aria-pressed="false">Explainer · 4:31</button>
       </div>
       <div data-film-copy="teaser">
         <p>Walk away from the Lumière memorial for 15 seconds, come back to the same pose, and see which world models still remember it.</p>
         <p class="caption">49 sec · no narration · original score · <a href="assets/paintress-teaser-vertical.mp4">Vertical 9:16 cut</a></p>
+      </div>
+      <div data-film-copy="short" hidden>
+        <p>The paper in 41 seconds: Paintress keeps the memorial after 15 seconds away, the strongest baseline loses it, then 52.12% against 11.52% of details kept on return and the mean ranks of all ten systems.</p>
+        <p class="caption">41 sec · no narration · original score</p>
       </div>
       <div data-film-copy="explainer" hidden>
         <p>A four-and-a-half-minute tour: the Lumière revisit, how Paintress writes and reads its memory, and how Expedition-33 scores ten systems.</p>
@@ -553,7 +558,7 @@
   </section>
 </main>
 <footer class="paper">
-  <p class="footer-note">Paintress, Expedition-33 and the benchmark’s scene names are a homage to <cite>Clair Obscur: Expedition 33</cite> by Sandfall Interactive. The Lumière reference images in Figure 2 come from <a href="https://www.artstation.com/artwork/a06zLz">Carla Devèze’s ArtStation post</a>. This is independent academic research, not affiliated with or endorsed by Sandfall Interactive. The teaser’s music is an original score played with samples from <a href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano V3</a> by Alexander Holm (CC BY 3.0) and <a href="https://github.com/sgossner/VSCO-2-CE">VSCO-2 Community Edition</a> (CC0).</p>
+  <p class="footer-note">Paintress, Expedition-33 and the benchmark’s scene names are a homage to <cite>Clair Obscur: Expedition 33</cite> by Sandfall Interactive. The Lumière reference images in Figure 2 come from <a href="https://www.artstation.com/artwork/a06zLz">Carla Devèze’s ArtStation post</a>. This is independent academic research, not affiliated with or endorsed by Sandfall Interactive. The music of the teaser and the short film is original, played with samples from <a href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano V3</a> by Alexander Holm (CC BY 3.0) and <a href="https://github.com/sgossner/VSCO-2-CE">VSCO-2 Community Edition</a> (CC0).</p>
   <div class="footer-row"><span>Eidetic Code World Model</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <dialog id="viewer" aria-labelledby="film-title">

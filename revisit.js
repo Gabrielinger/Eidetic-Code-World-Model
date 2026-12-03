@@ -183,9 +183,10 @@ for (const chapter of chapters.querySelectorAll('button')) {
 chapters.hidden = false;
 explainer.addEventListener('play', () => player.pause());
 
-// The film section opens on the 49 s teaser; the 4:31 explainer (with its chapters) is one switch away.
+// The film section opens on the 49 s teaser; the 41 s short and the 4:31 explainer (with its chapters) are one switch away.
 const films = {
   teaser: { src: 'assets/paintress-teaser.mp4', poster: 'assets/paintress-teaser-poster.jpg' },
+  short: { src: 'assets/paintress-short.mp4', poster: 'assets/paintress-short-poster.jpg' },
   explainer: { src: 'assets/paintress_explainer_en.mp4', poster: 'assets/paintress-explainer-poster.jpg' }
 };
 const filmSwitch = document.querySelector('.film-switch');
