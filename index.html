@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#231911">
-  <meta name="description" content="Paintress couples executable geometry with persistent 3D Gaussian appearance memory. Explore matched returns in the Expedition-33 benchmark.">
-  <title>Eidetic Code World Model — Paintress</title>
+  <meta name="description" content="Paintress uses 3D Gaussian memory to preserve visual details across visits. Expedition-33 benchmarks revisit consistency in video world models.">
+  <title>Eidetic Code World Model — Revisit Consistency with Paintress</title>
   <link rel="canonical" href="https://gabrielinger.github.io/Eidetic-Code-World-Model/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Eidetic Code World Model">
-  <meta property="og:description" content="Paintress couples executable geometry with persistent 3D Gaussian appearance memory, so generated worlds look the same when the camera returns.">
+  <meta property="og:title" content="Eidetic Code World Model — Revisit Consistency with Paintress">
+  <meta property="og:description" content="Can video world models remember the details they generate? Explore long-term spatial memory in Paintress and test revisit consistency with Expedition-33.">
   <meta property="og:url" content="https://gabrielinger.github.io/Eidetic-Code-World-Model/">
   <meta property="og:image" content="https://gabrielinger.github.io/Eidetic-Code-World-Model/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -51,7 +51,7 @@
     <div class="hero-body">
       <div class="hero-copy">
         <h1 id="page-title">Eidetic Code<br>World Model</h1>
-        <p class="hero-tagline">A persistent visual memory for generated worlds.</p>
+        <p class="hero-tagline">Persistent 3D Visual Memory for Revisit Consistency</p>
         <ul class="hero-authors" aria-label="Authors">
           <li>Wenqing Tian<sup>1,2</sup></li>
           <li>Zijian Zhang<sup>2</sup></li>
@@ -135,8 +135,9 @@
       <h2 id="abstract-title">Abstract</h2>
       <p class="lead">Code keeps a generated world’s layout. Paintress also keeps how it looked.</p>
       <div class="abstract-body">
-        <p>Code world models keep walls and objects where they belong, but the video model that paints them often repaints a place once the camera looks away. Paintress gives the painter a memory. Every generated frame is written into a 3D Gaussian map that shares the scene code’s coordinates, and a refined copy of that map is rendered to guide the next views.</p>
-        <p>Expedition-33 tests this. The camera leaves a target for 15, 30 or 60 seconds and comes back to the same pose. The target is not in the opening image, so each system invents it on the first visit and is scored against what it painted then.</p>
+        <p>We study revisit consistency in video world models, focusing on whether they preserve the visual details they generated during their first visit. We call this ability <em>generated-appearance retention</em>.</p>
+        <p>Paintress uses a 3D Gaussian map as its long-term spatial memory. Each generated frame updates the map in the same coordinate system as the scene code. A separately refined copy guides the generation of new views.</p>
+        <p>Expedition-33 tests this memory by comparing each model’s return with its own first visit.</p>
       </div>
       <dl class="key-numbers">
         <div><dt>Details kept on return</dt><dd class="key-value">52.12%</dd><dd>Strongest baseline: 11.52%</dd></div>
@@ -204,8 +205,8 @@
     <div class="route-study">
       <div class="route-study-text">
         <h2 id="expedition-33-title">Expedition-33</h2>
-        <p class="lead">Different journeys end at the same camera poses.</p>
-        <p>Across 11 scenes, five route families take the camera away from a target for 15, 30 or 60 seconds. Each return retraces the first-visit poses so details can be compared from the same angle.</p>
+        <p class="lead">A Revisit Consistency Benchmark for Video World Models</p>
+        <p>The target is absent from the opening image, so each model generates its appearance on the first visit. Across 11 scenes, five route families keep the target out of view for 15, 30 or 60 seconds. We compare each model’s return with its own first visit at 24 matching camera poses.</p>
         <a class="bench-download" href="https://huggingface.co/datasets/Winking-Tian/expedition33-bench-v1">Download Benchmark &amp; Evaluation Tools<span aria-hidden="true">&nbsp;↗</span></a>
       </div>
       <figure class="route-study-map">
